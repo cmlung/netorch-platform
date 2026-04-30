@@ -1,0 +1,131 @@
+[project]
+name = "netorch-backend"
+version = "0.1.0"
+description = "NetOrch - Network Orchestration Platform Backend"
+requires-python = ">=3.13"
+dependencies = [
+    # Web Framework
+    "fastapi>=0.135.0",
+    "uvicorn[standard]>=0.27.0",
+    "python-multipart>=0.0.6",
+    # Database
+    "sqlalchemy>=2.0.25",
+    "alembic>=1.13.1",
+    "psycopg2-binary>=2.9.9",
+    "asyncpg>=0.29.0",
+    # Task Queue
+    "celery>=5.3.6",
+    "redis>=5.0.1",
+    # Authentication & Security
+    "python-jose[cryptography]>=3.3.0",
+    "passlib[bcrypt]>=1.7.4",
+    "cryptography>=42.0.0",
+    # Interactive Python
+    "ipython>=8.20.0",
+    # Code Analysis
+    "pyflakes>=3.2.0",
+    "pylint>=3.0.3",
+    # YAML & Ansible
+    "pyyaml>=6.0.1",
+    "yamllint>=1.33.0",
+    "ansible>=9.1.0",
+    "ansible-runner>=2.3.4",
+    "ansible-lint>=6.22.1",
+    "paramiko>=3.4.0", # SSH connection library for Ansible (Windows compatible)
+    # Network Automation Libraries
+    "netmiko>=4.3.0",
+    "napalm>=4.1.0",
+    "pyeapi>=1.0.2",
+    # Third-party API SDKs
+    "meraki>=1.44.1",
+    "infoblox-client>=0.6.0",
+    # Utilities
+    "pydantic>=2.5.3",
+    "pydantic-settings>=2.1.0",
+    "python-dotenv>=1.0.0",
+    "greenlet>=3.2.4",
+    "httpx>=0.28.1",
+    "slowapi>=0.1.9",
+    "email-validator>=2.3.0",
+    "websockets>=15.0.1",
+    "croniter>=6.0.0",
+    "pandas>=2.3.3",
+    "numpy>=2.3.5",
+    "textfsm>=2.1.0",
+    "ntc-templates>=8.1.0",
+    "xmltodict>=1.0.2",
+    "jmespath>=1.0.1",
+    "scrapli>=2025.1.30",
+    "structlog>=25.5.0",
+    "mistapi>=0.58.0",
+    "keyring>=25.7.0",
+    "anthropic>=0.84.0",
+    # RAG: Vector embedding and pgvector support
+    "sentence-transformers>=2.2.0",
+    "pgvector>=0.2.0",
+    "tiktoken>=0.5.0",
+    "supervisor>=4.3.0",
+    "cloudvision>=1.29.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.4",
+    "pytest-asyncio>=0.23.3",
+    "pytest-cov>=4.1.0",
+    "httpx>=0.26.0",
+    "black>=23.12.1",
+    "ruff>=0.1.11",
+    "mypy>=1.8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+"alembic/env.py" = ["E402"]
+"app/main.py" = ["E402"]
+"app/models/*.py" = ["F821"]
+"app/schemas/device.py" = ["E402"]
+"tests/conftest.py" = ["E402"]
+"alembic/versions/*.py" = ["E501"]
+# Tests can have long lines (E501) and may use uppercase aliases in
+# `patch("...") as MockClient` idioms (N806) — that is the unittest.mock
+# community convention for class-like mocks and reads naturally at call sites.
+"tests/**/*.py" = ["E501", "N806"]
+"scripts/*.py" = ["E501"]
+"find_region_mismatches.py" = ["E501"]
+
+[tool.black]
+line-length = 100
+target-version = ["py313"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[dependency-groups]
+dev = [
+    "black>=25.9.0",
+    "mypy>=1.18.2",
+    "pytest>=8.4.2",
+    "pytest-asyncio>=0.23.3,<1.0.0",
+    "pytest-cov>=7.0.0",
+    "ruff>=0.14.3",
+]

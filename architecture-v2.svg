@@ -1,0 +1,239 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 580">
+  <!-- Definitions -->
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-purple" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#8b5cf6"/>
+    </marker>
+    <marker id="arrow-orange" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrow-cyan" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#0ea5e9"/>
+    </marker>
+    <linearGradient id="grad-frontend" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#06b6d4"/>
+      <stop offset="100%" style="stop-color:#0891b2"/>
+    </linearGradient>
+    <linearGradient id="grad-backend" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#10b981"/>
+      <stop offset="100%" style="stop-color:#059669"/>
+    </linearGradient>
+    <linearGradient id="grad-celery" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#22c55e"/>
+      <stop offset="100%" style="stop-color:#16a34a"/>
+    </linearGradient>
+    <linearGradient id="grad-ai" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8b5cf6"/>
+      <stop offset="100%" style="stop-color:#7c3aed"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="2" dy="3" stdDeviation="3" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1020" height="580" fill="#f8fafc"/>
+  <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" stroke-width="0.5"/>
+  </pattern>
+  <rect width="1020" height="580" fill="url(#grid)"/>
+
+  <!-- Title (centered above AI Review + AWS Bedrock: Col2 start=280, Col3 end=630, center=455) -->
+  <text x="455" y="32" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="700" fill="#1e293b">NetOrch System Architecture</text>
+  <text x="455" y="50" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#64748b">Network Orchestration Platform with AI-Powered Operations</text>
+
+  <!--
+    GRID SYSTEM:
+    - Block size: 150w × 80h
+    - Column gap: 50px (increased)
+    - Row gap: 60px (increased)
+
+    Columns (X positions):
+    - Col 1: X = 80
+    - Col 2: X = 280 (80 + 150 + 50)
+    - Col 3: X = 480 (280 + 150 + 50)
+    - Col 4: X = 680 (480 + 150 + 50)
+
+    Rows (Y positions):
+    - Row 1: Y = 70
+    - Row 2: Y = 210 (70 + 80 + 60)
+    - Row 3: Y = 350 (210 + 80 + 60)
+
+    Block centers:
+    - Col 1 center: 155 (80 + 75)
+    - Col 2 center: 355 (280 + 75)
+    - Col 3 center: 555 (480 + 75)
+    - Col 4 center: 755 (680 + 75)
+  -->
+
+  <!-- ==================== ROW 1 ==================== -->
+
+  <!-- AI Review Service (Col 2, Row 1) -->
+  <g transform="translate(280, 70)" filter="url(#shadow)">
+    <rect width="150" height="80" rx="10" fill="url(#grad-ai)"/>
+    <text x="75" y="22" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="white">AI Services</text>
+    <text x="75" y="38" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8" fill="rgba(255,255,255,0.9)">Claude Opus 4.6 (Bedrock)</text>
+    <text x="75" y="52" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8" fill="rgba(255,255,255,0.85)">Chat/RAG · Agent · Review</text>
+    <text x="75" y="66" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8" fill="rgba(255,255,255,0.85)">Streaming + Tool Use</text>
+  </g>
+
+  <!-- AWS Bedrock (Col 3, Row 1) -->
+  <g transform="translate(480, 70)" filter="url(#shadow)">
+    <rect width="150" height="80" rx="10" fill="#232f3e" stroke="#ff9900" stroke-width="2"/>
+    <text x="75" y="22" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="#ff9900">AWS Bedrock</text>
+    <text x="75" y="40" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9" fill="white">AI Gateway</text>
+    <text x="75" y="54" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8" fill="#94a3b8">Anthropic Claude</text>
+    <text x="75" y="68" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8" fill="#6b7280">Adaptive Thinking</text>
+  </g>
+
+  <!-- AI Review -> AWS Bedrock -->
+  <path d="M430,110 L475,110" stroke="#8b5cf6" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <text x="452" y="103" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8" fill="#8b5cf6">LLM API</text>
+
+  <!-- ==================== ROW 2 ==================== -->
+
+  <!-- User Icon (left of Col 1) -->
+  <g transform="translate(15, 225)">
+    <circle cx="25" cy="15" r="12" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+    <circle cx="25" cy="12" r="4" fill="#64748b"/>
+    <rect x="13" y="24" width="24" height="15" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+    <text x="25" y="55" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" fill="#475569">User</text>
+  </g>
+
+  <!-- Frontend (Col 1, Row 2) -->
+  <g transform="translate(80, 210)" filter="url(#shadow)">
+    <rect width="150" height="80" rx="10" fill="url(#grad-frontend)"/>
+    <text x="75" y="22" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="white">Frontend</text>
+    <text x="75" y="38" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9" fill="rgba(255,255,255,0.9)">Next.js 15 + React</text>
+    <text x="75" y="52" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9" fill="rgba(255,255,255,0.9)">TypeScript + Tailwind</text>
+    <text x="75" y="66" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8" fill="rgba(255,255,255,0.7)">Monaco Editor</text>
+  </g>
+
+  <!-- Backend API (Col 2, Row 2) -->
+  <g transform="translate(280, 210)" filter="url(#shadow)">
+    <rect width="150" height="80" rx="10" fill="url(#grad-backend)"/>
+    <text x="75" y="22" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="white">Backend API</text>
+    <text x="75" y="38" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9" fill="rgba(255,255,255,0.9)">FastAPI + Python</text>
+    <text x="75" y="52" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9" fill="rgba(255,255,255,0.9)">SQLAlchemy Async</text>
+    <text x="75" y="66" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8" fill="rgba(255,255,255,0.7)">WebSocket Support</text>
+  </g>
+
+  <!-- Redis (Col 3, Row 2) -->
+  <g transform="translate(480, 210)" filter="url(#shadow)">
+    <rect width="150" height="80" rx="10" fill="#dc2626"/>
+    <text x="75" y="22" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="white">Redis</text>
+    <text x="75" y="40" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9" fill="rgba(255,255,255,0.9)">Task Broker · Pub/Sub</text>
+    <text x="75" y="56" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9" fill="rgba(255,255,255,0.85)">Agent Context Store</text>
+  </g>
+
+  <!-- Legend (Col 4, Row 2) -->
+  <g transform="translate(680, 210)">
+    <rect width="150" height="80" rx="8" fill="white" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="75" y="16" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" fill="#475569">Legend</text>
+    <line x1="10" y1="30" x2="42" y2="30" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="48" y="34" font-family="Inter, system-ui, sans-serif" font-size="8" fill="#64748b">Data Flow</text>
+    <line x1="10" y1="44" x2="42" y2="44" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow-orange)"/>
+    <text x="48" y="48" font-family="Inter, system-ui, sans-serif" font-size="8" fill="#f59e0b">Async / Event</text>
+    <line x1="10" y1="58" x2="42" y2="58" stroke="#8b5cf6" stroke-width="2" marker-end="url(#arrow-purple)"/>
+    <text x="48" y="62" font-family="Inter, system-ui, sans-serif" font-size="8" fill="#8b5cf6">AI Service</text>
+    <line x1="10" y1="72" x2="42" y2="72" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow-cyan)"/>
+    <text x="48" y="76" font-family="Inter, system-ui, sans-serif" font-size="8" fill="#0ea5e9">Vector Search</text>
+  </g>
+
+  <!-- User -> Frontend -->
+  <path d="M55,250 L75,250" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Frontend -> Backend (REST) -->
+  <path d="M230,240 L275,240" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="252" y="233" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8" fill="#64748b">REST</text>
+
+  <!-- Frontend <- Backend (WebSocket) -->
+  <path d="M275,260 L230,260" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow-orange)"/>
+  <text x="252" y="275" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8" fill="#f59e0b">WebSocket</text>
+
+  <!-- Backend -> Redis (Enqueue) -->
+  <path d="M430,240 L475,240" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="452" y="233" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8" fill="#64748b">Enqueue</text>
+
+  <!-- Redis -> Backend (Pub/Sub) -->
+  <path d="M475,260 L430,260" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow-orange)"/>
+  <text x="452" y="275" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8" fill="#f59e0b">Pub/Sub</text>
+
+  <!-- Backend -> AI Services (VERTICAL) -->
+  <path d="M355,210 L355,155" stroke="#8b5cf6" stroke-width="2" marker-end="url(#arrow-purple)"/>
+  <text x="365" y="185" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="8" fill="#8b5cf6">Chat/Review</text>
+
+  <!-- Celery -> Bedrock (Agent LLM, routed through gap between Redis and Legend) -->
+  <path d="M630,360 L650,360 L650,120 L635,120" fill="none" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow-purple)"/>
+  <text x="655" y="255" font-family="Inter, system-ui, sans-serif" font-size="8" fill="#8b5cf6">Agent</text>
+
+  <!-- ==================== ROW 3 ==================== -->
+
+  <!-- Vector Search (Col 1, Row 3) -->
+  <g transform="translate(80, 350)" filter="url(#shadow)">
+    <rect width="150" height="80" rx="10" fill="#0ea5e9" stroke="#0284c7" stroke-width="1"/>
+    <text x="75" y="22" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="white">Vector Search</text>
+    <text x="75" y="38" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9" fill="rgba(255,255,255,0.9)">BGE-M3 Embeddings</text>
+    <text x="75" y="52" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9" fill="rgba(255,255,255,0.85)">RAG for Configs</text>
+    <text x="75" y="66" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8" fill="rgba(255,255,255,0.6)">pgvector</text>
+  </g>
+
+  <!-- PostgreSQL (Col 2, Row 3) - Database cylinder shape -->
+  <g transform="translate(280, 350)" filter="url(#shadow)">
+    <!-- Cylinder body -->
+    <path d="M5,15 L5,65 Q5,80 75,80 Q145,80 145,65 L145,15" fill="#336791"/>
+    <!-- Cylinder top ellipse -->
+    <ellipse cx="75" cy="15" rx="70" ry="15" fill="#4d84b0"/>
+    <!-- Cylinder bottom ellipse (visible part) -->
+    <path d="M5,65 Q5,80 75,80 Q145,80 145,65" fill="#2d5a7b" opacity="0.5"/>
+    <text x="75" y="45" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="white">PostgreSQL</text>
+    <text x="75" y="61" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8" fill="rgba(255,255,255,0.85)">Data + Configs + Logs</text>
+  </g>
+
+  <!-- Celery Workers (Col 3, Row 3) -->
+  <g transform="translate(480, 350)" filter="url(#shadow)">
+    <rect width="150" height="80" rx="10" fill="url(#grad-celery)"/>
+    <text x="75" y="22" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="white">Celery Workers</text>
+    <text x="75" y="38" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9" fill="rgba(255,255,255,0.9)">Task Execution</text>
+    <text x="75" y="52" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9" fill="rgba(255,255,255,0.9)">AI Agent Pipeline</text>
+    <text x="75" y="66" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8" fill="rgba(255,255,255,0.7)">Netmiko / Ansible</text>
+  </g>
+
+  <!-- Network Devices (Col 4, Row 3) -->
+  <g transform="translate(680, 350)" filter="url(#shadow)">
+    <rect width="150" height="80" rx="10" fill="#f97316" stroke="#ea580c" stroke-width="1"/>
+    <text x="75" y="30" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" fill="white">Network Devices</text>
+    <text x="75" y="50" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9" fill="rgba(255,255,255,0.9)">Cisco IOS/XE</text>
+    <text x="75" y="66" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8" fill="rgba(255,255,255,0.7)">SSH via ConnectorRegistry</text>
+  </g>
+
+  <!-- Backend -> PostgreSQL (VERTICAL) -->
+  <path d="M355,290 L355,345" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="365" y="320" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="8" fill="#64748b">SQL</text>
+
+  <!-- Backend -> Vector Search (diagonal) -->
+  <path d="M280,270 L195,350" stroke="#0ea5e9" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow-cyan)"/>
+  <text x="222" y="305" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="8" fill="#0ea5e9">Search</text>
+
+  <!-- Vector Search -> PostgreSQL -->
+  <path d="M230,390 L275,390" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="252" y="383" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8" fill="#64748b">pgvector</text>
+
+  <!-- Redis -> Celery (VERTICAL) -->
+  <path d="M555,290 L555,345" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="565" y="320" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="8" fill="#64748b">Consume</text>
+
+  <!-- Celery -> Network Devices -->
+  <path d="M630,390 L675,390" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="652" y="383" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8" fill="#64748b">SSH/API</text>
+
+  <!-- Celery -> PostgreSQL (Logs) -->
+  <path d="M480,385 L435,385" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrow-orange)"/>
+  <text x="457" y="378" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8" fill="#f59e0b">Logs</text>
+
+  <!-- Version -->
+  <text x="1000" y="565" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="9" fill="#94a3b8">v2.8 - Mar 2026</text>
+</svg>

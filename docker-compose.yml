@@ -1,0 +1,75 @@
+# 預設使用開發環境配置
+# 這個檔案保留是為了向後相容，實際上會使用 docker-compose.dev.yml
+
+# 開發環境請使用: docker-compose.dev.yml
+# 生產環境請使用: docker-compose.prod.yml
+
+# 或使用自動化腳本:
+# - 開發環境: uv run python start_services.py
+# - 生產環境: uv run python deploy.py
+
+services:
+  # PostgreSQL 資料庫 (含 pgvector 擴充)
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: netorch-postgres
+    environment:
+      POSTGRES_USER: netorch
+      POSTGRES_PASSWORD: netorch
+      POSTGRES_DB: netorch
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U netorch"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis
+  redis:
+    image: redis:7-alpine
+    container_name: netorch-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  # FastAPI 後端
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: netorch-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://netorch:netorch@postgres:5432/netorch
+      - REDIS_URL=redis://redis:6379/0
+      # REQUIRED — set both in backend/.env before `docker compose up`.
+      # Generate ENCRYPTION_KEY:
+      #   python3 -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+      # Generate SECRET_KEY:
+      #   python3 -c "import secrets; print(secrets.token_urlsafe(32))"
+      - SECRET_KEY=${SECRET_KEY:?ERROR — set SECRET_KEY in backend/.env}
+      - ENCRYPTION_KEY=${ENCRYPTION_KEY:?ERROR — set ENCRYPTION_KEY in backend/.env}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+      - ./logs:/var/log/netorch  # Persist logs across restarts
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    user: root
+
+volumes:
+  postgres_data:
+  redis_data:

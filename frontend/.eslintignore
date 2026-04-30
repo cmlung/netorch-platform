@@ -1,0 +1,6 @@
+next-env.d.ts
+.next/
+.eslintcache
+coverage/
+next.config.js
+tailwind.config.ts
